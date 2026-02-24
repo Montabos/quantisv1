@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env*.local
+
+# System
+.DS_Store
+*.log
+*.swp
+*.swo
+*~
+
+# Optional: uncomment to avoid committing generated PDF (regenerate with npm run generate-report-pdf)
+# Quantis-Technical-Report.pdf
+
+# Image avec nom trop long pour Git sous Windows
+images/Quantis 12*.png

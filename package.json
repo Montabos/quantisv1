@@ -1,0 +1,12 @@
+{
+  "name": "quantis-v5-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quantis V5 — Technical report PDF generation",
+  "scripts": {
+    "generate-report-pdf": "node generate-technical-report-pdf.cjs"
+  },
+  "devDependencies": {
+    "puppeteer": "^23.0.0"
+  }
+}

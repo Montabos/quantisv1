@@ -1,0 +1,1560 @@
+{
+  "schema_version": "1.0",
+  "description": "Standardized variable list for CERFA 2033 financial statements mapping",
+  "source": "Based on data_generator.ipynb - CERFA 2033-SD structure",
+  "last_updated": "2026-02-05",
+  
+  "variables": [
+    {
+      "name": "actif_immo_fonds_commercial_brut",
+      "description": "Fonds commercial - Valeur brute",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "fonds commercial",
+        "goodwill",
+        "fonds de commerce",
+        "fonds commercial brut",
+        "goodwill brut"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Fonds commercial",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_immo_fonds_commercial_net",
+      "description": "Fonds commercial - Valeur nette",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "fonds commercial net",
+        "goodwill net",
+        "fonds de commerce net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Fonds commercial",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_immo_immobilisations_incorporelles_brut",
+      "description": "Immobilisations incorporelles - Valeur brute",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "immobilisations incorporelles",
+        "intangible assets",
+        "actifs incorporels",
+        "immobilisations incorporelles brut",
+        "intangible assets brut"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Immobilisations incorporelles",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_immo_immobilisations_incorporelles_net",
+      "description": "Immobilisations incorporelles - Valeur nette",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "immobilisations incorporelles net",
+        "intangible assets net",
+        "actifs incorporels net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Immobilisations incorporelles",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_immo_immobilisations_corporelles_brut",
+      "description": "Immobilisations corporelles - Valeur brute",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "immobilisations corporelles",
+        "fixed assets",
+        "tangible assets",
+        "immobilisations corporelles brut",
+        "fixed assets brut",
+        "tangible assets brut",
+        "biens corporels"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Immobilisations corporelles",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_immo_immobilisations_corporelles_amortissements",
+      "description": "Immobilisations corporelles - Amortissements et provisions",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "amortissements immobilisations corporelles",
+        "depreciation fixed assets",
+        "amortissements cumulés",
+        "accumulated depreciation",
+        "provisions immobilisations"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Immobilisations corporelles",
+        "column": "Amortissements - Provisions"
+      }
+    },
+    {
+      "name": "actif_immo_immobilisations_corporelles_net",
+      "description": "Immobilisations corporelles - Valeur nette",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "immobilisations corporelles net",
+        "fixed assets net",
+        "tangible assets net",
+        "biens corporels net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Immobilisations corporelles",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_immo_immobilisations_financieres_brut",
+      "description": "Immobilisations financières - Valeur brute",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "immobilisations financières",
+        "financial assets",
+        "investments",
+        "immobilisations financières brut",
+        "financial assets brut",
+        "investissements"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Immobilisations financières",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_immo_immobilisations_financieres_net",
+      "description": "Immobilisations financières - Valeur nette",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "immobilisations financières net",
+        "financial assets net",
+        "investments net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Immobilisations financières",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_immo_total_brut",
+      "description": "Total Actif Immobilisé - Valeur brute",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total actif immobilisé",
+        "total fixed assets",
+        "total I",
+        "actif immobilisé total brut"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Total I (Actif Immobilisé)",
+        "column": "Brut"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "actif_immo_total_amortissements",
+      "description": "Total Actif Immobilisé - Amortissements et provisions",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total amortissements actif immobilisé",
+        "total depreciation fixed assets"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Total I (Actif Immobilisé)",
+        "column": "Amortissements - Provisions"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "actif_immo_total_net",
+      "description": "Total Actif Immobilisé - Valeur nette",
+      "category": "actif_immobilise",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total actif immobilisé net",
+        "total fixed assets net",
+        "total I net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Total I (Actif Immobilisé)",
+        "column": "Net"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "actif_circ_stocks_brut",
+      "description": "Stocks (Matières, en cours, marchandises) - Valeur brute",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "stocks",
+        "inventory",
+        "marchandises",
+        "matières premières",
+        "en cours",
+        "stocks brut",
+        "inventory brut"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Stocks (Matières, en cours, marchandises)",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_circ_stocks_net",
+      "description": "Stocks (Matières, en cours, marchandises) - Valeur nette",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "stocks net",
+        "inventory net",
+        "marchandises net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Stocks (Matières, en cours, marchandises)",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_circ_avances_acomptes_verses_brut",
+      "description": "Avances et acomptes versés - Valeur brute",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "avances versées",
+        "acomptes versés",
+        "advances paid",
+        "prepayments",
+        "avances et acomptes versés"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Avances et acomptes versés",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_circ_avances_acomptes_verses_net",
+      "description": "Avances et acomptes versés - Valeur nette",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "avances versées net",
+        "acomptes versés net",
+        "advances paid net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Avances et acomptes versés",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_circ_creances_clients_brut",
+      "description": "Créances clients et comptes rattachés - Valeur brute",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "créances clients",
+        "accounts receivable",
+        "receivables",
+        "clients",
+        "créances clients et comptes rattachés",
+        "trade receivables"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Créances clients et comptes rattachés",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_circ_creances_clients_net",
+      "description": "Créances clients et comptes rattachés - Valeur nette",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "créances clients net",
+        "accounts receivable net",
+        "receivables net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Créances clients et comptes rattachés",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_circ_autres_creances_brut",
+      "description": "Autres créances - Valeur brute",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "autres créances",
+        "other receivables",
+        "autres créances clients",
+        "other accounts receivable"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Autres créances",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_circ_autres_creances_net",
+      "description": "Autres créances - Valeur nette",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "autres créances net",
+        "other receivables net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Autres créances",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_circ_valeurs_mobilieres_brut",
+      "description": "Valeurs mobilières de placement - Valeur brute",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "valeurs mobilières",
+        "marketable securities",
+        "short-term investments",
+        "titres de placement",
+        "valeurs mobilières de placement"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Valeurs mobilières de placement",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_circ_valeurs_mobilieres_net",
+      "description": "Valeurs mobilières de placement - Valeur nette",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "valeurs mobilières net",
+        "marketable securities net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Valeurs mobilières de placement",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_circ_disponibilites_brut",
+      "description": "Disponibilités - Valeur brute",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "disponibilités",
+        "cash",
+        "cash and cash equivalents",
+        "liquidités",
+        "trésorerie",
+        "banque",
+        "caisse",
+        "disponibilités brut"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Disponibilités",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_circ_disponibilites_net",
+      "description": "Disponibilités - Valeur nette",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "disponibilités net",
+        "cash net",
+        "liquidités net",
+        "trésorerie net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Disponibilités",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_circ_charges_constatees_avance_brut",
+      "description": "Charges constatées d'avance - Valeur brute",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "charges constatées d'avance",
+        "prepaid expenses",
+        "charges à payer",
+        "charges constatées"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Charges constatées d'avance",
+        "column": "Brut"
+      }
+    },
+    {
+      "name": "actif_circ_charges_constatees_avance_net",
+      "description": "Charges constatées d'avance - Valeur nette",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "charges constatées d'avance net",
+        "prepaid expenses net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Charges constatées d'avance",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "actif_circ_total_brut",
+      "description": "Total Actif Circulant - Valeur brute",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total actif circulant",
+        "total current assets",
+        "total II",
+        "actif circulant total brut"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Total II (Actif Circulant)",
+        "column": "Brut"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "actif_circ_total_net",
+      "description": "Total Actif Circulant - Valeur nette",
+      "category": "actif_circulant",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total actif circulant net",
+        "total current assets net",
+        "total II net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "Total II (Actif Circulant)",
+        "column": "Net"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "actif_total_general_brut",
+      "description": "TOTAL GÉNÉRAL Actif - Valeur brute",
+      "category": "actif",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total général actif",
+        "total assets",
+        "total actif",
+        "total général (I + II)"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "TOTAL GÉNÉRAL (I + II)",
+        "column": "Brut"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "actif_total_general_amortissements",
+      "description": "TOTAL GÉNÉRAL Actif - Amortissements et provisions",
+      "category": "actif",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total général amortissements",
+        "total depreciation"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "TOTAL GÉNÉRAL (I + II)",
+        "column": "Amortissements - Provisions"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "actif_total_general_net",
+      "description": "TOTAL GÉNÉRAL Actif - Valeur nette",
+      "category": "actif",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total général actif net",
+        "total assets net",
+        "total actif net"
+      ],
+      "source_location": {
+        "sheet": "ACTIF",
+        "row_label": "TOTAL GÉNÉRAL (I + II)",
+        "column": "Net"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "passif_capitaux_propres_capital",
+      "description": "Capital social ou individuel",
+      "category": "passif_capitaux_propres",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "capital social",
+        "capital",
+        "share capital",
+        "capital individuel",
+        "capital social ou individuel"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Capital social ou individuel",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_capitaux_propres_ecarts_reevaluation",
+      "description": "Ecarts de réévaluation",
+      "category": "passif_capitaux_propres",
+      "data_type": "float",
+      "required": false,
+      "validation": {"type": "monetary"},
+      "synonyms": [
+        "ecarts de réévaluation",
+        "revaluation reserves",
+        "écarts de réévaluation"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Ecarts de réévaluation",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_capitaux_propres_reserve_legale",
+      "description": "Réserve légale",
+      "category": "passif_capitaux_propres",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "réserve légale",
+        "legal reserve",
+        "reserve légale"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Réserve légale",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_capitaux_propres_reserves_reglementees",
+      "description": "Réserves réglementées",
+      "category": "passif_capitaux_propres",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "réserves réglementées",
+        "regulated reserves",
+        "reserves réglementées"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Réserves réglementées",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_capitaux_propres_autres_reserves",
+      "description": "Autres réserves",
+      "category": "passif_capitaux_propres",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "autres réserves",
+        "other reserves",
+        "reserves diverses"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Autres réserves",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_capitaux_propres_report_nouveau",
+      "description": "Report à nouveau",
+      "category": "passif_capitaux_propres",
+      "data_type": "float",
+      "required": false,
+      "validation": {"type": "monetary"},
+      "synonyms": [
+        "report à nouveau",
+        "retained earnings",
+        "carried forward",
+        "report à nouveau (solde)"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Report à nouveau",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_capitaux_propres_resultat_exercice",
+      "description": "Résultat de l'exercice",
+      "category": "passif_capitaux_propres",
+      "data_type": "float",
+      "required": false,
+      "validation": {"type": "monetary"},
+      "synonyms": [
+        "résultat de l'exercice",
+        "net income",
+        "net profit",
+        "resultat exercice",
+        "bénéfice",
+        "perte"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Résultat de l'exercice",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_capitaux_propres_provisions_reglementees",
+      "description": "Provisions réglementées",
+      "category": "passif_capitaux_propres",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "provisions réglementées",
+        "regulated provisions"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Provisions réglementées",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_capitaux_propres_total",
+      "description": "Total Capitaux Propres",
+      "category": "passif_capitaux_propres",
+      "data_type": "float",
+      "required": true,
+      "validation": {"type": "monetary"},
+      "synonyms": [
+        "total capitaux propres",
+        "total equity",
+        "total I",
+        "capitaux propres total"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Total I (Capitaux Propres)",
+        "column": "Net"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "passif_provisions_total",
+      "description": "Total Provisions pour risques et charges",
+      "category": "passif_provisions",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total provisions",
+        "provisions pour risques et charges",
+        "provisions total",
+        "total II"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Total II (Provisions)",
+        "column": "Net"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "passif_dettes_emprunts",
+      "description": "Emprunts et dettes assimilées",
+      "category": "passif_dettes",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "emprunts",
+        "loans",
+        "borrowings",
+        "dettes financières",
+        "emprunts et dettes assimilées",
+        "long-term debt"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Emprunts et dettes assimilées",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_dettes_avances_acomptes_recus",
+      "description": "Avances et acomptes reçus",
+      "category": "passif_dettes",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "avances reçues",
+        "acomptes reçus",
+        "advances received",
+        "customer advances",
+        "avances et acomptes reçus"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Avances et acomptes reçus",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_dettes_fournisseurs",
+      "description": "Fournisseurs et comptes rattachés",
+      "category": "passif_dettes",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "fournisseurs",
+        "accounts payable",
+        "suppliers",
+        "trade payables",
+        "fournisseurs et comptes rattachés"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Fournisseurs et comptes rattachés",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_dettes_fiscales_sociales",
+      "description": "Dettes fiscales et sociales",
+      "category": "passif_dettes",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "dettes fiscales",
+        "dettes sociales",
+        "tax payable",
+        "social security payable",
+        "dettes fiscales et sociales",
+        "taxes and social charges payable"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Dettes fiscales et sociales",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_dettes_comptes_courants_associes",
+      "description": "Comptes courants d'associés",
+      "category": "passif_dettes",
+      "data_type": "float",
+      "required": false,
+      "validation": {"type": "monetary"},
+      "synonyms": [
+        "comptes courants associés",
+        "shareholders current accounts",
+        "comptes courants d'associés"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Comptes courants d'associés",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_dettes_autres_dettes",
+      "description": "Autres dettes",
+      "category": "passif_dettes",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "autres dettes",
+        "other payables",
+        "other liabilities",
+        "dettes diverses"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Autres dettes",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_dettes_produits_constates_avance",
+      "description": "Produits constatés d'avance",
+      "category": "passif_dettes",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "produits constatés d'avance",
+        "deferred revenue",
+        "unearned revenue",
+        "produits à recevoir"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Produits constatés d'avance",
+        "column": "Net"
+      }
+    },
+    {
+      "name": "passif_dettes_total",
+      "description": "Total Dettes",
+      "category": "passif_dettes",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total dettes",
+        "total liabilities",
+        "total III",
+        "dettes total"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "Total III (Dettes)",
+        "column": "Net"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "passif_total_general",
+      "description": "TOTAL GÉNÉRAL Passif",
+      "category": "passif",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total général passif",
+        "total liabilities and equity",
+        "total passif",
+        "total général (I + II + III)"
+      ],
+      "source_location": {
+        "sheet": "PASSIF",
+        "row_label": "TOTAL GÉNÉRAL (I + II + III)",
+        "column": "Net"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "cdr_produits_ventes_marchandises",
+      "description": "Ventes de marchandises",
+      "category": "cdr_produits_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "ventes de marchandises",
+        "merchandise sales",
+        "sales of goods",
+        "ventes marchandises"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Ventes de marchandises",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_produits_production_vendue",
+      "description": "Production vendue (biens et services)",
+      "category": "cdr_produits_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "production vendue",
+        "sales",
+        "revenue",
+        "turnover",
+        "chiffre d'affaires",
+        "production vendue (biens et services)",
+        "sales of goods and services"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Production vendue (biens et services)",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_produits_production_stockee",
+      "description": "Production stockée",
+      "category": "cdr_produits_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"type": "monetary"},
+      "synonyms": [
+        "production stockée",
+        "change in inventory",
+        "variation stocks production",
+        "inventory variation"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Production stockée",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_produits_production_immobilisee",
+      "description": "Production immobilisée",
+      "category": "cdr_produits_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "production immobilisée",
+        "capitalized production",
+        "internal use production"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Production immobilisée",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_produits_subventions_exploitation",
+      "description": "Subventions d'exploitations reçues",
+      "category": "cdr_produits_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "subventions d'exploitation",
+        "operating grants",
+        "subsidies",
+        "subventions reçues",
+        "subventions d'exploitations reçues"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Subventions d'exploitations reçues",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_produits_autres_produits",
+      "description": "Autres produits",
+      "category": "cdr_produits_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "autres produits",
+        "other income",
+        "other revenue",
+        "produits divers"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Autres produits",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_produits_exploitation_total",
+      "description": "Total des produits d'exploitation",
+      "category": "cdr_produits_exploitation",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total produits d'exploitation",
+        "total operating income",
+        "total operating revenue",
+        "total des produits d'exploitation (1)"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Total des produits d'exploitation (1)",
+        "column": "Exercice N"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "cdr_charges_achats_marchandises",
+      "description": "Achats de marchandises",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "achats de marchandises",
+        "purchases of goods",
+        "merchandise purchases",
+        "achats marchandises"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Achats de marchandises",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_variation_stocks_marchandises",
+      "description": "Variation de stocks (marchandises)",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"type": "monetary"},
+      "synonyms": [
+        "variation stocks marchandises",
+        "change in inventory goods",
+        "inventory variation goods",
+        "variation de stocks (marchandises)"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Variation de stocks (marchandises)",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_achats_matieres_premieres",
+      "description": "Achats de matières premières et approvisionnements",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "achats matières premières",
+        "raw materials purchases",
+        "purchases of raw materials",
+        "achats de matières premières et approvisionnements"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Achats de matières premières et approvisionnements",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_variation_stocks_matieres",
+      "description": "Variation de stock (matières premières)",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"type": "monetary"},
+      "synonyms": [
+        "variation stocks matières",
+        "change in inventory raw materials",
+        "inventory variation raw materials",
+        "variation de stock (matières premières)"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Variation de stock (matières premières)",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_autres_charges_externes",
+      "description": "Autres charges externes",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "autres charges externes",
+        "other external expenses",
+        "other operating expenses",
+        "charges externes"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Autres charges externes",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_impots_taxes",
+      "description": "Impôts, taxes et versements assimilés",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "impôts et taxes",
+        "taxes",
+        "taxes and duties",
+        "impôts, taxes et versements assimilés",
+        "taxes and similar payments"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Impôts, taxes et versements assimilés",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_remunerations_personnel",
+      "description": "Rémunérations du personnel",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "rémunérations personnel",
+        "salaries",
+        "wages",
+        "personnel costs",
+        "employee costs",
+        "rémunérations du personnel",
+        "salaires"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Rémunérations du personnel",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_charges_sociales",
+      "description": "Charges sociales",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "charges sociales",
+        "social security costs",
+        "social charges",
+        "employee benefits",
+        "social security expenses"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Charges sociales",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_dotations_amortissements",
+      "description": "Dotations aux amortissements",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "dotations amortissements",
+        "depreciation",
+        "amortization",
+        "dotations aux amortissements",
+        "depreciation expense"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Dotations aux amortissements",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_dotations_provisions",
+      "description": "Dotations aux provisions",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "dotations provisions",
+        "provisions",
+        "allowances",
+        "dotations aux provisions",
+        "provision expense"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Dotations aux provisions",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_autres_charges",
+      "description": "Autres charges",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "autres charges",
+        "other expenses",
+        "other charges",
+        "charges diverses"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Autres charges",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_exploitation_total",
+      "description": "Total des charges d'exploitation",
+      "category": "cdr_charges_exploitation",
+      "data_type": "float",
+      "required": true,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "total charges d'exploitation",
+        "total operating expenses",
+        "total des charges d'exploitation (2)"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "Total des charges d'exploitation (2)",
+        "column": "Exercice N"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "cdr_resultat_exploitation",
+      "description": "Résultat d'exploitation",
+      "category": "cdr_resultats",
+      "data_type": "float",
+      "required": true,
+      "validation": {"type": "monetary"},
+      "synonyms": [
+        "résultat d'exploitation",
+        "operating result",
+        "operating income",
+        "EBIT",
+        "1 - RÉSULTAT D'EXPLOITATION (I - II)"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "1 - RÉSULTAT D'EXPLOITATION (I - II)",
+        "column": "Exercice N"
+      },
+      "is_calculated": true
+    },
+    {
+      "name": "cdr_produits_financiers",
+      "description": "Produits financiers",
+      "category": "cdr_resultats",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "produits financiers",
+        "financial income",
+        "financial revenue",
+        "III - PRODUITS FINANCIERS"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "III - PRODUITS FINANCIERS",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_produits_exceptionnels",
+      "description": "Produits exceptionnels",
+      "category": "cdr_resultats",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "produits exceptionnels",
+        "exceptional income",
+        "extraordinary income",
+        "IV - PRODUITS EXCEPTIONNELS"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "IV - PRODUITS EXCEPTIONNELS",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_financieres",
+      "description": "Charges financières",
+      "category": "cdr_resultats",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "charges financières",
+        "financial expenses",
+        "interest expense",
+        "V - CHARGES FINANCIÈRES"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "V - CHARGES FINANCIÈRES",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_charges_exceptionnelles",
+      "description": "Charges exceptionnelles",
+      "category": "cdr_resultats",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "charges exceptionnelles",
+        "exceptional expenses",
+        "extraordinary expenses",
+        "VI - CHARGES EXCEPTIONNELLES"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "VI - CHARGES EXCEPTIONNELLES",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_impot_benefices",
+      "description": "Impôt sur les bénéfices",
+      "category": "cdr_resultats",
+      "data_type": "float",
+      "required": false,
+      "validation": {"min": 0, "type": "monetary"},
+      "synonyms": [
+        "impôt sur les bénéfices",
+        "income tax",
+        "corporate tax",
+        "tax on profit",
+        "VII - IMPÔT SUR LES BÉNÉFICES"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "VII - IMPÔT SUR LES BÉNÉFICES",
+        "column": "Exercice N"
+      }
+    },
+    {
+      "name": "cdr_resultat_net",
+      "description": "Bénéfices ou Pertes (Résultat net)",
+      "category": "cdr_resultats",
+      "data_type": "float",
+      "required": true,
+      "validation": {"type": "monetary"},
+      "synonyms": [
+        "résultat net",
+        "net income",
+        "net profit",
+        "bénéfice net",
+        "perte nette",
+        "2 - BÉNÉFICES OU PERTES"
+      ],
+      "source_location": {
+        "sheet": "Compte_de_Resultat",
+        "row_label": "2 - BÉNÉFICES OU PERTES (I+III+IV) - (II+V+VI+VII)",
+        "column": "Exercice N"
+      },
+      "is_calculated": true
+    }
+  ],
+  
+  "categories": {
+    "actif_immobilise": {
+      "name": "Actif Immobilisé",
+      "description": "Fixed Assets / Non-current Assets",
+      "parent": "actif"
+    },
+    "actif_circulant": {
+      "name": "Actif Circulant",
+      "description": "Current Assets",
+      "parent": "actif"
+    },
+    "actif": {
+      "name": "Actif",
+      "description": "Assets",
+      "parent": null
+    },
+    "passif_capitaux_propres": {
+      "name": "Capitaux Propres",
+      "description": "Equity / Shareholders' Equity",
+      "parent": "passif"
+    },
+    "passif_provisions": {
+      "name": "Provisions",
+      "description": "Provisions for Risks and Charges",
+      "parent": "passif"
+    },
+    "passif_dettes": {
+      "name": "Dettes",
+      "description": "Liabilities",
+      "parent": "passif"
+    },
+    "passif": {
+      "name": "Passif",
+      "description": "Liabilities and Equity",
+      "parent": null
+    },
+    "cdr_produits_exploitation": {
+      "name": "Produits d'Exploitation",
+      "description": "Operating Revenue",
+      "parent": "cdr"
+    },
+    "cdr_charges_exploitation": {
+      "name": "Charges d'Exploitation",
+      "description": "Operating Expenses",
+      "parent": "cdr"
+    },
+    "cdr_resultats": {
+      "name": "Résultats",
+      "description": "Results / Profit & Loss",
+      "parent": "cdr"
+    },
+    "cdr": {
+      "name": "Compte de Résultat",
+      "description": "Income Statement / Profit & Loss Statement",
+      "parent": null
+    }
+  },
+  
+  "validation_rules": {
+    "monetary": {
+      "type": "float",
+      "precision": 2,
+      "allow_negative": false,
+      "note": "Some fields may allow negative (e.g., losses, variations)"
+    },
+    "calculated_fields": {
+      "note": "Fields marked as 'is_calculated: true' should match sum of their components",
+      "validation_enabled": true
+    },
+    "balance_sheet_equality": {
+      "rule": "actif_total_general_net should equal passif_total_general",
+      "validation_enabled": true,
+      "tolerance": 0.01
+    }
+  }
+}

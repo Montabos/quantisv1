@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantis — Technical Report</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display&display=swap');
+    :root {
+      --ink: #1a1a1a;
+      --ink-muted: #4a5568;
+      --accent: #1a365d;
+      --gold: #b8860b;
+      --border: #e2e8f0;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+      background: var(--bg);
+    }
+    @media print {
+      body { padding: 0 16px 24px; max-width: none; }
+      .no-print { display: none !important; }
+      h2 { page-break-after: avoid; }
+      figure { page-break-inside: avoid; }
+      img { max-height: 50vh; object-fit: contain; }
+    }
+    h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      color: var(--accent);
+      margin: 0 0 0.25em;
+      letter-spacing: -0.02em;
+    }
+    .subtitle { font-size: 0.95rem; color: var(--ink-muted); margin: 0 0 2rem; font-weight: 500; }
+    .meta { font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 1.75rem 0 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    h3 { font-size: 1rem; font-weight: 600; margin: 1rem 0 0.4rem; color: var(--ink); }
+    p { margin: 0 0 0.75rem; color: var(--ink); }
+    ul, ol { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    strong { color: var(--ink); font-weight: 600; }
+    .lead { font-size: 1.05rem; color: var(--ink-muted); margin-bottom: 1.25rem; }
+    code { font-size: 0.9em; background: var(--bg-soft); padding: 0.15em 0.4em; border-radius: 4px; font-family: ui-monospace, monospace; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.75rem 0; }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: var(--bg-soft); font-weight: 600; color: var(--accent); }
+    .flow-list { list-style: none; padding-left: 0; }
+    .flow-list li { position: relative; padding-left: 1.5rem; margin-bottom: 0.5rem; }
+    .flow-list li::before {
+      content: ''; position: absolute; left: 0; top: 0.5em; width: 6px; height: 6px;
+      background: var(--gold); border-radius: 50%;
+    }
+    figure {
+      margin: 1rem 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 380px;
+      object-fit: contain;
+      background: #fff;
+    }
+    figcaption {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      padding: 0.6rem 1rem;
+      border-top: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .fig-num { color: var(--accent); font-weight: 600; margin-right: 0.35rem; }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quantis</h1>
+    <p class="subtitle">Financial Intelligence Platform — Technical Overview</p>
+    <div class="meta">Technical Report · Version 1.0</div>
+  </header>
+
+  <section>
+    <h2>1. Executive Summary</h2>
+    <p class="lead">Quantis is a financial intelligence platform that turns accounting data and natural-language questions into actionable strategic analysis for small and medium-sized businesses. It acts as an adaptive CFO, powered by Google Cloud and Gemini, to support key decisions such as recruitment, investment, pricing, cash flow, and inventory.</p>
+    <p>The system ingests standard financial documents (PDF, Excel), interprets user intent via natural language, and returns structured analyses with KPIs, projections, scenarios, and recommendations—all delivered through a single web application.</p>
+  </section>
+
+  <section>
+    <h2>2. Data Loading and Ingestion</h2>
+    <p>This section describes what happens when the user drops or selects files: from the landing screen through the loading phase until normalized data and KPIs are available.</p>
+
+    <figure>
+      <img src="images/Quantis 1 - first page drag your files.png" alt="Landing — drag and drop your files" />
+      <figcaption><span class="fig-num">Figure 1.</span> Landing page: users drag and drop accounting files (Excel, CSV) to start.</figcaption>
+    </figure>
+    <p><strong>Technical process (Figure 1).</strong> On the client side, the landing page provides a drop zone and file picker. Only parsable formats are accepted (e.g. .xlsx, .xls, .csv) so that the ingestion pipeline reads the content correctly. When the user drops or selects files, they are sent to the backend for ingestion. The backend receives the files, validates type and size, and triggers the <strong>ingestion pipeline</strong>. Files are stored in a dedicated bucket on Google Cloud Storage, with a session or project identifier, and a processing job runs for each batch so that the pipeline runs asynchronously.</p>
+
+    <figure>
+      <img src="images/Quantis 2 - analisis chargement when file draged.png" alt="Loading state during mapping" />
+      <figcaption><span class="fig-num">Figure 2.</span> Loading state: the pipeline runs parsing, mapping, validation, and KPI computation.</figcaption>
+    </figure>
+    <p><strong>What the user sees (Figure 2).</strong> During processing, the UI shows a loading state. The pipeline runs the following steps in sequence:</p>
+    <ol>
+      <li><strong>Parsing</strong> — The engine reads the workbook or CSV, detects sheets, headers, and data rows.</li>
+      <li><strong>Structure detection</strong> — It identifies the document type (balance sheet, income statement, or combined) and any periods (e.g. current year, prior year) present in the columns.</li>
+      <li><strong>Mapping</strong> — Cell values are matched to a standardized financial schema (see Section 3) so that heterogeneous files produce a single normalized dataset.</li>
+      <li><strong>Validation</strong> — Business rules are applied (e.g. balance sheet balance, sign checks, calculated fields). Inconsistencies are recorded in a mapping report.</li>
+      <li><strong>KPI computation</strong> — Derived indicators (BFR, DSO, CAF, liquidity ratios, etc.) are calculated from the mapped variables.</li>
+    </ol>
+    <p>When the pipeline completes, the results (normalized data, KPIs, metadata, and a mapping summary) are returned to the client and persisted on the platform (files in storage, metadata and aggregates in a database). The UI displays progress steps (e.g. “Parsing…”, “Mapping…”, “Generating KPIs…”) to give visibility into the process.</p>
+  </section>
+
+  <section>
+    <h2>3. Data Mapping and KPI Creation</h2>
+    <p>Once files are sent, the following processes run inside the pipeline. This section explains how raw spreadsheet content becomes a standardized dataset and how KPIs are derived.</p>
+
+    <h3>3.1 Standardized Schema</h3>
+    <p>The system uses a <strong>variable catalogue</strong> aligned with <strong>CERFA 2033</strong> (French simplified tax and accounting layout for balance sheet and income statement). Each variable has an identifier, a description, a category (e.g. fixed assets, current assets, liabilities, income statement), and <strong>synonyms</strong> for matching. Location hints (e.g. typical sheet name, row label, Net/Brut column) guide the extractor. This catalogue allows all supported file formats to be normalized into one structure used everywhere: dashboard, alerts, and decision analyses.</p>
+
+    <h3>3.2 Extraction Process</h3>
+    <p>The extraction engine scans each sheet row by row. For every variable in the catalogue, it looks for a row whose label (or a synonym) matches the first cell, then reads the numeric value from the appropriate column (e.g. Net, Brut). Numbers are normalized (French formatting: comma as decimal separator, spaces for thousands). A <strong>Gemini</strong>-assisted module analyses the file structure (sheet names, sample rows) and suggests variable-to-cell matches with a confidence score, improving mapping on non-standard documents.</p>
+
+    <h3>3.3 Validation</h3>
+    <p>Extracted data is checked against business rules: balance sheet balance, expected signs, consistency of calculated fields. Issues are listed in a mapping report (mapped variables, unmapped variables, low-confidence matches, validation errors).</p>
+
+    <h3>3.4 KPI Creation and French Financial Knowledge</h3>
+    <p>From the mapped variables, the engine computes <strong>derived indicators</strong> using French financial formulas: <strong>BFR</strong> (working capital requirement: stocks + trade receivables − trade payables), <strong>DSO</strong> (days sales outstanding), <strong>CAF</strong> (cash flow from operations, capacité d’autofinancement), <strong>EBITDA</strong>, liquidity and leverage ratios, and debt repayment capacity. These KPIs feed the dashboard, alerts, and decision analyses. The formulas and labels reflect French practice and terminology (e.g. créances clients, dettes fournisseurs, résultat net, dotations aux amortissements).</p>
+  </section>
+
+  <section>
+    <h2>4. Dashboard and KPIs</h2>
+    <p>After ingestion completes, the client receives the pipeline output. The dashboard displays this consolidated view and the KPIs derived from the mapped data.</p>
+
+    <figure>
+      <img src="images/Quantis 3 - overall dashboard generated.png" alt="Dashboard overview" />
+      <figcaption><span class="fig-num">Figure 3.</span> Dashboard generated after ingestion: unified view of financial health and entry points for decisions.</figcaption>
+    </figure>
+    <p><strong>Technical process (Figure 3).</strong> As shown in Figure 3, the dashboard displays the consolidated results of the ingestion pipeline: normalized data, computed KPIs, and metadata. Data is loaded from platform storage. The view aggregates financial health, key indicators, and entry points for decision types (recruitment, working capital, investment, pricing, inventory). Components include KPI cards and widgets (alerts, quick actions).</p>
+
+    <figure>
+      <img src="images/Quantis 4 - zoom on the kpis.png" alt="KPIs detail" />
+      <figcaption><span class="fig-num">Figure 4.</span> Zoom on KPIs: each metric is derived from mapped variables via the formulas described in Section 3.</figcaption>
+    </figure>
+    <p><strong>KPI detail (Figure 4).</strong> The KPIs shown (e.g. CAF, BFR, liquidity, margin) are each <strong>derived</strong> from the mapped variables using the formulas in Section 3. The chain is: CERFA variable → extracted value → KPI formula → displayed value. Each card shows a label, the value, and a short explanation (subtitle) when present.</p>
+  </section>
+
+  <section>
+    <h2>5. Cash Health, Flow and Alerts</h2>
+    <p>The platform computes a cash health score and flow indicators from the mapped data, and produces alerts via a rule engine so the user acts on risks or opportunities.</p>
+
+    <figure>
+      <img src="images/Quantis 5 - zoom on the overallcahshealthscore andflow and alerts.png" alt="Cash health and alerts" />
+      <figcaption><span class="fig-num">Figure 5.</span> Cash health score, flow indicators and alerts — proactive signals from the rule engine.</figcaption>
+    </figure>
+    <p><strong>Technical process (Figure 5).</strong> The <strong>cash health score</strong> and flow indicators are calculated from the mapped dataset (treasury, BFR, liquidity ratios, etc.). <strong>Alerts</strong> are generated by a rule engine that evaluates KPIs against thresholds (e.g. liquidity ratio below 1.0, margin decline versus a prior period, DSO above a sector benchmark). Each alert has a type (critical, warning, info), a title, a value (ratio or amount), a source (e.g. “From balance sheet”), and a description. The engine is fed by the KPIs computed after each ingestion or data update.</p>
+
+    <figure>
+      <img src="images/Quantis 6 - zoom on one flow and alert and click on it (proposes analyssis).png" alt="Alert click — proposed analysis" />
+      <figcaption><span class="fig-num">Figure 6.</span> Clicking an alert leads to a suggested analysis (e.g. cash flow) so the user drills into the decision view.</figcaption>
+    </figure>
+    <p><strong>From alert to analysis (Figure 6).</strong> When the user clicks an alert, the system maps it to a relevant <strong>decision type</strong> (e.g. “Low liquidity” → working capital / cash flow analysis). The user is guided to the question bar with a suggested question or pre-filled input, so they run the corresponding analysis without having to phrase the request from scratch.</p>
+  </section>
+
+  <section>
+    <h2>6. Projects and Files — Sidebar and Storage</h2>
+    <p>Documents are organized by project. The sidebar reflects this structure and the platform’s secure storage model.</p>
+
+    <figure>
+      <img src="images/Quantis 7 - zoom on the side bar - projects - files (talk about secure data base gcp).png" alt="Sidebar: projects and files" />
+      <figcaption><span class="fig-num">Figure 7.</span> Sidebar: projects and files. Raw files are stored in GCS; metadata and aggregates in Firestore or Cloud SQL, with tenant and user scoping.</figcaption>
+    </figure>
+    <p><strong>Technical process (Figure 7).</strong> As shown in Figure 7, the sidebar lists projects and their files. On the platform side, raw files are stored in <strong>Google Cloud Storage (GCS)</strong>; metadata and aggregates (mapping results, KPIs) are stored in <strong>Firestore</strong> or <strong>Cloud SQL</strong>, with tenant and user scoping. Access and encryption are managed via IAM and GCP best practices. The sidebar is populated from this storage so users always see their projects and documents in one place.</p>
+  </section>
+
+  <section>
+    <h2>7. Question Bar and Analysis Pipeline</h2>
+    <p>Users ask questions in natural language. The backend runs an analysis pipeline: classification, parameter extraction, data requirement check, and—if all data is present—analysis generation and report layout. If something is missing, the system asks for it before continuing.</p>
+
+    <figure>
+      <img src="images/Quantis 8 - zoom on the barre ask you question.png" alt="Question bar" />
+      <figcaption><span class="fig-num">Figure 8.</span> Question bar: natural-language input; the request is sent with available financial data and any pre-filled parameters.</figcaption>
+    </figure>
+    <p><strong>Technical process (Figure 8).</strong> The user types a question and submits. The request is sent to the backend together with the question, the financial data already available (from the mapping: balance sheet, income statement, aged receivables and payables), and any parameters already entered (e.g. salary, date, target DSO). <strong>Gemini</strong> is used to (1) identify the <strong>decision type</strong> (recruitment, investment, pricing, working capital, inventory) and (2) <strong>extract parameters</strong> from the question (amounts, dates, delays, etc.) according to that type.</p>
+
+    <figure>
+      <img src="images/Quantis 10 - lancement de l'analyse de la question, expliquer le process technique.png" alt="Analysis launch" />
+      <figcaption><span class="fig-num">Figure 9.</span> Analysis pipeline: classification → parameter extraction → data check → analysis generation (or request for missing data).</figcaption>
+    </figure>
+    <p><strong>Analysis pipeline (Figure 9).</strong> The server runs a fixed sequence. (1) <strong>Classification</strong> — The model determines the decision type from the question text (including French phrasing). (2) <strong>Parameter extraction</strong> — A type-specific prompt asks the model to return a structured set of parameters (e.g. salary, start date, social charges for recruitment; target DSO, DPO, stock rotation for working capital). These are merged with any user-provided values and defaults. (3) <strong>Data requirement check</strong> — The system compares what the analysis <strong>needs</strong> (required fields per type plus required financial data) to what is <strong>available</strong> (extracted parameters plus mapped data). (4) If everything is present, the <strong>analysis</strong> is generated by the domain module and the report structure (layout) is built. The UI shows these steps and progress messages during processing.</p>
+
+    <figure>
+      <img src="images/Quantis 11  - pause dans l'analyse l'outil demande des data complementaires, expliquer le process technique encore.png" alt="Missing data request" />
+      <figcaption><span class="fig-num">Figure 10.</span> When required data is missing, the backend returns a list of fields to complete; the user fills them via a form or the CFO chat, then re-runs the pipeline.</figcaption>
+    </figure>
+    <p><strong>Missing data (Figure 10).</strong> When required inputs are missing (e.g. salary not stated for a recruitment, or no uploaded financial data), the backend returns a “missing data” response with the list of fields to complete: identifier, label, type (number, date, etc.), description, and a contextual message in French (e.g. “To analyse the impact of this recruitment on your cash flow, we need…”). The front end shows a form or the CFO chat to collect this information and re-runs the pipeline with the completed parameters.</p>
+  </section>
+
+  <section>
+    <h2>8. Analysis Generation and Report Blocks</h2>
+    <p>When all required data is present, a domain-specific analyzer runs and a UI generator produces a report structure (layout). The client renders this structure dynamically via a component registry, so the same engine displays any report type without hard-coded templates.</p>
+
+    <p>Once the pipeline has the necessary inputs, a <strong>domain analyzer</strong> (one per decision type: recruitment, working capital, investment, etc.) computes the analysis outputs: current and projected BFR, optimization potential, recommendations, scenarios. A <strong>UI generator</strong> then produces a <strong>page structure</strong> (title, metadata, data, layout). The layout is an ordered list of <strong>blocks</strong> (sections, KPI grids, charts, text, action lists, strengths/weaknesses, etc.), each with a type and properties (KPI values, chart data, text content).</p>
+
+    <figure>
+      <img src="images/Quantis 12 - screenshot du rapport generé (parler qu'on a des block de style ezt grpah, tableau et ca fait du mapping par rapport aux kpi et analyses generé, selection automatique parmis tous les blocs possible.png" alt="Generated report" />
+      <figcaption><span class="fig-num">Figure 11.</span> Generated report: the renderer walks the layout and selects the right visual component for each block (KPI grid, line chart, text, etc.) from a component registry.</figcaption>
+    </figure>
+    <p><strong>Dynamic report (Figure 11).</strong> The on-screen report is rendered <strong>dynamically</strong>: the renderer walks the page structure and, for each block, selects the corresponding visual component (KPI grid, line chart, paragraph, titled section, etc.) from a <strong>component registry</strong>. Analysis data (KPIs, time series, text) is already injected into each block’s properties by the generator. There is no fixed report template—the same engine displays any report type from the structure returned by the backend. The automatic “mapping” is: analysis output → block type (e.g. KPI set → KPI grid, time series → chart) → rendering by the registered component.</p>
+
+    <figure>
+      <img src="images/Quantis 13- pareil que quantis 12 juste autre partie du rapport montrée.png" alt="Report section" />
+      <figcaption><span class="fig-num">Figure 12.</span> Same mechanism: the layout is an ordered list of sections; the user scrolls; each section contains multiple blocks (text, KPIs, charts, action lists).</figcaption>
+    </figure>
+    <p><strong>Report structure (Figure 12).</strong> As shown in Figure 12, the layout is a single ordered list of sections. The user scrolls through the report; each section contains several blocks (titles, text, KPIs, charts, action lists, tables). The entire report is driven by the structure generated on the server, with no hard-coded layout.</p>
+  </section>
+
+  <section>
+    <h2>9. CFO Chatbot and Hypotheses</h2>
+    <p>The CFO Assistant is a chat panel attached to the report. It supports follow-up questions, refinement, and re-running the analysis with new hypotheses (e.g. different salary or start date).</p>
+
+    <figure>
+      <img src="images/Quantis 14 - zoom sur la chat barre, expliquer comment elle fonctionne, le truc des hypotheses etc...png" alt="CFO chat bar" />
+      <figcaption><span class="fig-num">Figure 13.</span> CFO Assistant: message history, suggestion chips, and the option to re-run the analysis with updated parameters (hypotheses).</figcaption>
+    </figure>
+    <p><strong>Technical process (Figure 13).</strong> The <strong>CFO Assistant</strong> maintains a message history (user and assistant). Initial suggestions (e.g. “What if I reduce the salary?”, “What are the risks?”) help the user get started. The assistant asks <strong>refinement questions</strong> or proposes <strong>re-running the analysis with new hypotheses</strong> (e.g. “If you postpone the hiring to February 1st, the cash flow risk disappears. Do you want to run the analysis with these new hypotheses?”). <strong>Hypotheses</strong> are expressed in natural language (e.g. change salary or start date); the system interprets and offers to re-run the analysis pipeline with the updated parameters. If the user accepts, the backend is called again with the same question and the new parameters; the report is regenerated and displayed, and the active hypotheses are updated (shown as chips: salary, date, target DSO, etc.). Hypotheses are not a separate business object—they are the pipeline’s input parameters, displayed for transparency.</p>
+  </section>
+
+  <section>
+    <h2>10. PDF Export</h2>
+    <p>Users export the current report to PDF in one click. The PDF is generated on the client from the same structure that is displayed on screen.</p>
+
+    <figure>
+      <img src="images/Quantis 15 - zoom sur le bouton download pdf.png" alt="Download PDF button" />
+      <figcaption><span class="fig-num">Figure 14.</span> Download PDF: the client uses the same report structure as the one on screen; no new server request is needed.</figcaption>
+    </figure>
+    <p><strong>Technical process (Figure 14).</strong> On click, the client uses the <strong>same report structure</strong> as the one currently displayed (title, metadata, layout with blocks and data). This structure is passed to the PDF export module; generation is entirely client-side from the report already in memory.</p>
+
+    <figure>
+      <img src="images/Quantis 16 - screen du pdf.png" alt="Exported PDF" />
+      <figcaption><span class="fig-num">Figure 15.</span> The PDF generator walks the layout, extracts KPI blocks, charts, and text, and draws them page by page so the document matches the on-screen report.</figcaption>
+    </figure>
+    <p><strong>PDF content (Figure 15).</strong> The PDF generator walks the report structure (layout), extracts blocks by type (KPIs, charts, text), and draws them page by page (tables for KPIs, curves for time series, paragraphs for text) using a PDF library. The output document therefore has the <strong>same organization</strong> as the on-screen report (sections, indicators, charts), for a faithful export suitable for sharing, archiving, or presentation.</p>
+  </section>
+
+  <section>
+    <h2>11. Architecture and Technology Stack</h2>
+    <p>The platform is built on <strong>Google Cloud (GCP)</strong> and uses <strong>Gemini</strong> for language understanding and reasoning.</p>
+    <ul class="flow-list">
+      <li><strong>Frontend</strong> — Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS. Hosted on Cloud Run or Vercel.</li>
+      <li><strong>Backend</strong> — Server-side handling of file ingestion, mapping pipeline, and analysis pipeline (e.g. Node.js on Cloud Run).</li>
+      <li><strong>AI / NLU</strong> — Google Gemini (Vertex AI or Gemini API) for classification, parameter extraction, and structure analysis for document mapping.</li>
+      <li><strong>Document processing</strong> — Files stored in Google Cloud Storage; structure analysis and mapping use Gemini for normalization.</li>
+      <li><strong>Data</strong> — Processed financial data and metadata in Firestore or Cloud SQL; BigQuery used for analytics.</li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>Technologies</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Frontend</td><td>Next.js 14, React 18, TypeScript, Tailwind CSS</td></tr>
+        <tr><td>Backend</td><td>Node.js, Google Cloud Run</td></tr>
+        <tr><td>AI / LLM</td><td>Google Gemini (Vertex AI / Gemini API)</td></tr>
+        <tr><td>Storage</td><td>Google Cloud Storage (documents), Firestore or Cloud SQL (metadata)</td></tr>
+        <tr><td>Infrastructure</td><td>Google Cloud Platform</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>12. Data Flow and Security</h2>
+    <ol class="flow-list" style="list-style: decimal; padding-left: 1.25rem;">
+      <li><strong>Ingestion</strong> — Files sent to backend; stored in GCS; pipeline produces normalized data and KPIs; metadata and aggregates recorded.</li>
+      <li><strong>Question</strong> — Natural-language request sent with available financial data and parameters; Gemini classifies and extracts parameters.</li>
+      <li><strong>Data check</strong> — System verifies required vs. available data; if something is missing, user is prompted to complete; then pipeline is re-run.</li>
+      <li><strong>Analysis</strong> — Domain modules compute results; UI generator builds report structure (layout); client renders it via component registry.</li>
+      <li><strong>Rendering and export</strong> — Client displays the report and supports one-click PDF export from the same structure.</li>
+    </ol>
+    <p>Data is processed within Google Cloud with encryption in transit and at rest. Access is controlled via IAM and service accounts; uploads and results are tenant- and user-scoped.</p>
+  </section>
+
+  <section>
+    <h2>13. Conclusion</h2>
+    <p>Quantis delivers a production-ready financial intelligence experience: natural-language input, integration with standard accounting documents, decision-type-specific analysis, and professional PDF reports on a Google Cloud and Gemini stack. The system is designed to scale and to extend to additional decision types and integrations.</p>
+  </section>
+
+  <footer>
+    <p>Quantis — Financial Intelligence Platform. This document is a technical overview and does not constitute a commitment to specific features or timelines.</p>
+    <p class="meta" style="margin-top: 1.5rem;">Repository: <a href="https://github.com/your-org/quantis" id="repo-url">https://github.com/your-org/quantis</a></p>
+  </footer>
+</body>
+</html>

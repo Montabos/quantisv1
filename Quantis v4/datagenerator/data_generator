@@ -1,0 +1,167 @@
+import pandas as pd
+import numpy as np
+import random
+
+def generer_liasse_fiscale_2033():
+    """
+    Génère des DataFrames reproduisant fidèlement la structure du formulaire 2033 (A et B)
+    avec des données financières cohérentes (Actif = Passif).
+    """
+    
+    # --- 1. MOTEUR DE CALCUL (Cohérence Comptable) ---
+    scale = random.uniform(150000, 5000000) # Échelle de l'entreprise
+    
+    # Compte de Résultat (Generation)
+    ventes = round(scale * random.uniform(0.6, 0.9), 2)
+    services = round(scale * random.uniform(0.1, 0.2), 2)
+    subventions = round(scale * 0.02, 2)
+    total_prod_expl = ventes + services + subventions
+    
+    achats_march = round(ventes * 0.4, 2)
+    charges_ext = round(scale * 0.15, 2)
+    impots = round(scale * 0.03, 2)
+    salaires = round(scale * 0.25, 2)
+    charges_soc = round(salaires * 0.45, 2)
+    dotations = round(scale * 0.08, 2)
+    total_charges_expl = achats_march + charges_ext + impots + salaires + charges_soc + dotations
+    
+    res_expl = total_prod_expl - total_charges_expl
+    res_fin = round(scale * 0.01, 2)
+    res_excep = round(scale * 0.005, 2)
+    res_net = res_expl + res_fin + res_excep
+    
+    if res_net > 0:
+        is_impot = round(res_net * 0.25, 2)
+        res_net -= is_impot
+    else:
+        is_impot = 0
+
+    # Bilan (Generation pour équilibre)
+    # Actif Immobilisé
+    fonds_comm = round(scale * 0.1, 2)
+    immo_corp = round(dotations * 10, 2)
+    immo_fi = round(scale * 0.05, 2)
+    amort_total = round(immo_corp * 0.6, 2) # Amortissements cumulés
+    
+    actif_immo_net = (fonds_comm + immo_corp + immo_fi) - amort_total
+    
+    # Actif Circulant
+    stocks = round(achats_march * 0.2, 2)
+    creances = round(ventes * 0.15, 2)
+    dispo = round(scale * 0.1, 2)
+    actif_circ_net = stocks + creances + dispo
+    
+    total_actif_net = actif_immo_net + actif_circ_net
+    
+    # Passif (Variable d'ajustement)
+    capital = round(scale * 0.2, 2)
+    reserves = round(scale * 0.1, 2)
+    capitaux_propres = capital + reserves + res_net
+    
+    dettes_total = total_actif_net - capitaux_propres
+    # Si déséquilibre aléatoire, on ajuste les dettes
+    emprunts = round(dettes_total * 0.4, 2)
+    fournisseurs = round(dettes_total * 0.3, 2)
+    fiscales = dettes_total - emprunts - fournisseurs
+
+    # --- 2. STRUCTURE EXACTE FORMULAIRE 2033-A (BILAN) ---
+    
+    # ACTIF [Source: 2]
+    # Colonnes : Libellé | Brut | Amortissements-Provisions | Net
+    structure_actif = [
+        ["ACTIF IMMOBILISÉ", "", "", ""],
+        ["Fonds commercial", fonds_comm, 0, fonds_comm],
+        ["Immobilisations incorporelles", 0, 0, 0],
+        ["Immobilisations corporelles", immo_corp, amort_total, immo_corp - amort_total],
+        ["Immobilisations financières", immo_fi, 0, immo_fi],
+        ["Total I (Actif Immobilisé)", fonds_comm + immo_corp + immo_fi, amort_total, actif_immo_net],
+        ["ACTIF CIRCULANT", "", "", ""],
+        ["Stocks (Matières, en cours, marchandises)", stocks, 0, stocks],
+        ["Avances et acomptes versés", 0, 0, 0],
+        ["Créances clients et comptes rattachés", creances, 0, creances],
+        ["Autres créances", 0, 0, 0],
+        ["Valeurs mobilières de placement", 0, 0, 0],
+        ["Disponibilités", dispo, 0, dispo],
+        ["Charges constatées d'avance", 0, 0, 0],
+        ["Total II (Actif Circulant)", stocks + creances + dispo, 0, actif_circ_net],
+        ["TOTAL GÉNÉRAL (I + II)", (fonds_comm+immo_corp+immo_fi) + (stocks+creances+dispo), amort_total, total_actif_net]
+    ]
+    df_actif = pd.DataFrame(structure_actif, columns=["ACTIF", "Brut", "Amortissements - Provisions", "Net"])
+
+    # PASSIF [Source: 15]
+    # Colonnes : Libellé | Net (Pas de Brut au passif 2033)
+    structure_passif = [
+        ["CAPITAUX PROPRES", ""],
+        ["Capital social ou individuel", capital],
+        ["Ecarts de réévaluation", 0],
+        ["Réserve légale", round(reserves * 0.1, 2)],
+        ["Réserves réglementées", 0],
+        ["Autres réserves", round(reserves * 0.9, 2)],
+        ["Report à nouveau", 0],
+        ["Résultat de l'exercice", res_net],
+        ["Provisions réglementées", 0],
+        ["Total I (Capitaux Propres)", capitaux_propres],
+        ["PROVISIONS POUR RISQUES ET CHARGES", ""],
+        ["Total II (Provisions)", 0],
+        ["DETTES", ""],
+        ["Emprunts et dettes assimilées", emprunts],
+        ["Avances et acomptes reçus", 0],
+        ["Fournisseurs et comptes rattachés", fournisseurs],
+        ["Dettes fiscales et sociales", fiscales],
+        ["Comptes courants d'associés", 0],
+        ["Autres dettes", 0],
+        ["Produits constatés d'avance", 0],
+        ["Total III (Dettes)", dettes_total],
+        ["TOTAL GÉNÉRAL (I + II + III)", capitaux_propres + dettes_total]
+    ]
+    df_passif = pd.DataFrame(structure_passif, columns=["PASSIF", "Net"])
+
+    # --- 3. STRUCTURE EXACTE FORMULAIRE 2033-B (Compte de Résultat) ---
+    # [Source: 74, 83]
+    structure_cdr = [
+        ["I - PRODUITS D'EXPLOITATION", ""],
+        ["Ventes de marchandises", 0], # Simplifié ici
+        ["Production vendue (biens et services)", ventes + services],
+        ["Production stockée", 0],
+        ["Production immobilisée", 0],
+        ["Subventions d'exploitations reçues", subventions],
+        ["Autres produits", 0],
+        ["Total des produits d'exploitation (1)", total_prod_expl],
+        ["II - CHARGES D'EXPLOITATION", ""],
+        ["Achats de marchandises", achats_march],
+        ["Variation de stocks (marchandises)", 0],
+        ["Achats de matières premières et approvisionnements", 0],
+        ["Variation de stock (matières premières)", 0],
+        ["Autres charges externes", charges_ext],
+        ["Impôts, taxes et versements assimilés", impots],
+        ["Rémunérations du personnel", salaires],
+        ["Charges sociales", charges_soc],
+        ["Dotations aux amortissements", dotations],
+        ["Dotations aux provisions", 0],
+        ["Autres charges", 0],
+        ["Total des charges d'exploitation (2)", total_charges_expl],
+        ["1 - RÉSULTAT D'EXPLOITATION (I - II)", res_expl],
+        ["III - PRODUITS FINANCIERS", res_fin if res_fin > 0 else 0],
+        ["IV - PRODUITS EXCEPTIONNELS", res_excep if res_excep > 0 else 0],
+        ["V - CHARGES FINANCIÈRES", 0],
+        ["VI - CHARGES EXCEPTIONNELLES", 0],
+        ["VII - IMPÔT SUR LES BÉNÉFICES", is_impot],
+        ["2 - BÉNÉFICES OU PERTES (I+III+IV) - (II+V+VI+VII)", res_net]
+    ]
+    df_cdr = pd.DataFrame(structure_cdr, columns=["RUBRIQUES", "Exercice N"])
+
+    return df_actif, df_passif, df_cdr
+
+# --- EXPORT VERS EXCEL ---
+df_actif, df_passif, df_cdr = generer_liasse_fiscale_2033()
+
+# Création d'un fichier unique avec 3 onglets ou deux fichiers séparés selon votre besoin
+# Ici : Deux fichiers comme demandé
+with pd.ExcelWriter("2033_Bilan_Structure.xlsx") as writer:
+    df_actif.to_excel(writer, sheet_name="ACTIF", index=False)
+    df_passif.to_excel(writer, sheet_name="PASSIF", index=False)
+
+with pd.ExcelWriter("2033_CDR_Structure.xlsx") as writer:
+    df_cdr.to_excel(writer, sheet_name="Compte_de_Resultat", index=False)
+
+print("Fichiers générés : Structure conforme au CERFA 2033 (sans numéros de ligne).")

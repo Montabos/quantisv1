@@ -1,0 +1,25 @@
+# Render Blueprint - Quantis Mapping & KPI API
+# https://render.com/docs/blueprint-spec
+# Connect: https://dashboard.render.com/blueprints
+
+services:
+  - type: web
+    name: quantis-api
+    runtime: python
+
+    # Build
+    buildCommand: pip install -r requirements.txt
+
+    # Start - API FastAPI (Render fournit $PORT)
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+
+    # Variables d'environnement (à configurer dans le Dashboard Render)
+    # OPENAI_API_KEY: obligatoire (secret)
+    # OPENAI_MODEL: optionnel (défaut: gpt-4-turbo-preview)
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false  # Saisir manuellement dans le Dashboard (secret)
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini  # Modèle économique pour le déploiement
+      - key: OPENAI_TIMEOUT
+        value: "180"  # Timeout plus long pour les requêtes LLM

@@ -1,0 +1,307 @@
+{
+  "status": "complete",
+  "query": "Puis-je me permettre de recruter un directeur commercial ce mois-ci ?",
+  "analysis": {
+    "pageTitle": "Puis-je me permettre de recruter un directeur commercial ce mois-ci ?",
+    "metadata": {
+      "generatedAt": "2024-01-15T10:30:00Z",
+      "confidence": 95,
+      "decisionType": "recruitment"
+    },
+    "data": {
+      "kpis": {
+        "totalCost": {
+          "label": "Coût Total Chargé",
+          "value": "60k€",
+          "subtitle": "Sur 12 mois",
+          "negative": false
+        },
+        "treasuryImpact": {
+          "label": "Impact Trésorerie",
+          "value": "-12k€",
+          "subtitle": "Réduction moyenne",
+          "negative": true
+        },
+        "breakEven": {
+          "label": "Point Mort",
+          "value": "+4%",
+          "subtitle": "CA supplémentaire requis",
+          "negative": false
+        }
+      },
+      "chartData": {
+        "treasuryProjection": {
+          "title": "Projection de trésorerie sur 12 mois",
+          "labels": ["Jan", "Fév", "Mar", "Avr", "Mai", "Jun", "Jul", "Aoû", "Sep", "Oct", "Nov", "Déc"],
+          "datasets": [
+            {
+              "label": "Scénario actuel",
+              "data": [50000, 52000, 48000, 50000, 52000, 50000, 48000, 50000, 52000, 50000, 48000, 50000],
+              "color": "#6B7280",
+              "type": "line"
+            },
+            {
+              "label": "Scénario simulé",
+              "data": [50000, 45000, 12000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000],
+              "color": "#D4AF37",
+              "type": "line"
+            }
+          ],
+          "showDangerZone": true,
+          "dangerZoneThreshold": 15000
+        }
+      },
+      "considerations": [
+        {
+          "title": "Votre marge de sécurité trésorerie",
+          "description": "Actuellement à 45k€, elle passerait sous les 15k€ en mars, ce qui vous expose à un risque de découvert en cas de retard client.",
+          "priority": "high"
+        },
+        {
+          "title": "Le délai de montée en charge",
+          "description": "Un directeur commercial met généralement 3 à 6 mois avant de générer des résultats mesurables. Pendant cette période, c'est uniquement un coût.",
+          "priority": "high"
+        },
+        {
+          "title": "Votre capacité de négociation",
+          "description": "Pouvez-vous négocier des délais de paiement avec vos fournisseurs pour compenser l'impact trésorerie ?",
+          "priority": "medium"
+        }
+      ],
+      "actions": [
+        {
+          "priority": "Critique",
+          "action": "Négocier des délais de paiement fournisseurs (+5 jours)",
+          "impact": "Libère 8k€ de trésorerie",
+          "color": "red"
+        },
+        {
+          "priority": "Important",
+          "action": "Décaler l'embauche au 1er février",
+          "impact": "Gain de 7k€ en janvier",
+          "color": "amber"
+        },
+        {
+          "priority": "Recommandé",
+          "action": "Mettre en place un suivi trésorerie hebdomadaire",
+          "impact": "Meilleure visibilité",
+          "color": "emerald"
+        }
+      ],
+      "alternatives": [
+        {
+          "title": "Alternative 1 : Recrutement Partiel",
+          "description": "Recruter à mi-temps (30k€/an) pour tester le marché avant un engagement complet.",
+          "treasuryImpact": "-6k€"
+        },
+        {
+          "title": "Alternative 2 : Freelance Premium",
+          "description": "Travailler avec un consultant senior (4k€/mois) sur 6 mois pour valider l'approche.",
+          "treasuryImpact": "-24k€"
+        }
+      ],
+      "strengthsWeaknesses": {
+        "strengths": [
+          "Trésorerie saine : 45k€",
+          "Croissance régulière",
+          "Pas de dette structurelle"
+        ],
+        "weaknesses": [
+          "Rotation stocks : 60 jours",
+          "Délais clients : 45 jours",
+          "Marge brute : 35%"
+        ]
+      },
+      "scenarios": [
+        {
+          "type": "optimistic",
+          "title": "Scénario Optimiste",
+          "description": "Le directeur commercial génère +15% de CA dès le 3ème mois. Votre trésorerie remonte à 50k€ en juin. Le recrutement est rentabilisé dès le 8ème mois.",
+          "color": "emerald"
+        },
+        {
+          "type": "realistic",
+          "title": "Scénario Réaliste",
+          "description": "Montée en charge progressive sur 6 mois. Impact positif sur le CA à partir du 6ème mois. Trésorerie minimale à 12k€ en mars, puis remontée progressive.",
+          "color": "gray"
+        },
+        {
+          "type": "pessimistic",
+          "title": "Scénario Pessimiste",
+          "description": "Retard dans la génération de CA. Trésorerie sous les 10k€ en mars-avril. Risque de découvert si un client majeur retarde son paiement.",
+          "color": "red"
+        }
+      ]
+    },
+    "layout": [
+      {
+        "type": "Section",
+        "props": {
+          "icon": "Target",
+          "title": "La Décision à Analyser"
+        },
+        "children": [
+          {
+            "type": "TextBlock",
+            "props": {
+              "content": "Vous envisagez de recruter un directeur commercial avec un salaire brut annuel de 60 000€, pour un démarrage prévu le 1er janvier 2024. Cette décision stratégique va impacter directement votre trésorerie et votre capacité d'investissement sur les 12 prochains mois.",
+              "size": "sm"
+            }
+          },
+          {
+            "type": "TextBlock",
+            "props": {
+              "content": "<strong>Pourquoi cette décision est importante :</strong> Un directeur commercial peut transformer votre croissance, mais il représente aussi un coût fixe significatif qui réduit votre flexibilité financière.",
+              "variant": "highlighted",
+              "size": "sm"
+            }
+          }
+        ]
+      },
+      {
+        "type": "KPIGrid",
+        "props": {
+          "columns": 3
+        },
+        "children": [
+          {
+            "type": "KPICard",
+            "props": {
+              "label": "${data.kpis.totalCost.label}",
+              "value": "${data.kpis.totalCost.value}",
+              "subtitle": "${data.kpis.totalCost.subtitle}"
+            }
+          },
+          {
+            "type": "KPICard",
+            "props": {
+              "label": "${data.kpis.treasuryImpact.label}",
+              "value": "${data.kpis.treasuryImpact.value}",
+              "subtitle": "${data.kpis.treasuryImpact.subtitle}",
+              "negative": true
+            }
+          },
+          {
+            "type": "KPICard",
+            "props": {
+              "label": "${data.kpis.breakEven.label}",
+              "value": "${data.kpis.breakEven.value}",
+              "subtitle": "${data.kpis.breakEven.subtitle}"
+            }
+          }
+        ]
+      },
+      {
+        "type": "Section",
+        "props": {
+          "icon": "AlertTriangle",
+          "title": "Ce qu'il faut prendre en compte"
+        },
+        "children": [
+          {
+            "type": "ConsiderationsList",
+            "props": {
+              "intro": "Avant de valider cette décision, plusieurs facteurs critiques doivent être évalués :",
+              "items": "${data.considerations}"
+            }
+          }
+        ]
+      },
+      {
+        "type": "LineChart",
+        "props": {
+          "title": "${data.chartData.treasuryProjection.title}",
+          "chartData": "${data.chartData.treasuryProjection}"
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "icon": "TrendingUp",
+          "title": "Contexte actuel de votre entreprise"
+        },
+        "children": [
+          {
+            "type": "StrengthsWeaknesses",
+            "props": {
+              "intro": "Votre situation financière actuelle présente des forces et des fragilités :",
+              "data": "${data.strengthsWeaknesses}",
+              "conclusion": "Dans ce contexte, un recrutement est faisable mais nécessite une gestion prudente de la trésorerie."
+            }
+          }
+        ]
+      },
+      {
+        "type": "Section",
+        "props": {
+          "icon": "Lightbulb",
+          "title": "Possibilités et Prédictions"
+        },
+        "children": [
+          {
+            "type": "Container",
+            "children": [
+              {
+                "type": "TextBlock",
+                "props": {
+                  "content": "Voici ce qui pourrait se passer selon différents scénarios :",
+                  "size": "md"
+                }
+              },
+              {
+                "type": "Grid",
+                "props": {
+                  "columns": 1
+                },
+                "children": "${data.scenarios}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Section",
+        "props": {
+          "icon": "ArrowRight",
+          "title": "Actions Recommandées"
+        },
+        "children": [
+          {
+            "type": "ActionsList",
+            "props": {
+              "intro": "Pour sécuriser cette décision, voici les actions prioritaires :",
+              "actions": "${data.actions}"
+            }
+          }
+        ]
+      },
+      {
+        "type": "Section",
+        "props": {
+          "icon": "Lightbulb",
+          "title": "Alternatives Stratégiques"
+        },
+        "children": [
+          {
+            "type": "AlternativesGrid",
+            "props": {
+              "intro": "Si cette décision vous semble trop risquée, voici des alternatives adaptées à votre situation :",
+              "alternatives": "${data.alternatives}",
+              "columns": 2
+            }
+          }
+        ]
+      },
+      {
+        "type": "MultiScenarioChart",
+        "props": {
+          "title": "Projections Multi-Scénarios",
+          "description": "Visualisation de tous les scénarios possibles pour cette décision stratégique",
+          "chartData": "${data.chartData.treasuryProjection}",
+          "scenarios": "${data.scenarios}"
+        }
+      }
+    ]
+  }
+}
+
